@@ -1,0 +1,5 @@
+@import "minimal"
+
+* {
+    primary: #98c379;
+}

@@ -1,0 +1,126 @@
+* {
+  /* General taskbar font, I like maple mono ^-^*/
+  /* font-family: "JetBrainsMono Nerd Font"; */
+  font-family: "JetBrainsMono Nerd Font";
+  font-size: 15px;
+  padding: 0px;
+  background: transparent;
+}
+
+window#waybar {
+  /* Linear gradients are used because it makes less harsh rounded border radius, gtk bug :p */
+  /* background-image: linear-gradient(to bottom, #141216 100%); */
+  background: rgba(22, 20, 18, 0.90);
+  padding: 0px;
+  border-style: none;
+}
+
+tooltip {
+  color: #141216;
+  background-color: #e8c281;
+  text-shadow: none;
+  border-radius: 0;
+}
+
+tooltip label {
+  color: #141216;
+  text-shadow: none;
+}
+
+#battery,
+#network,
+#clock,
+#custom-applauncher,
+#tray,
+#workspaces,
+#pulseaudio {
+  /* background-image: linear-gradient(to bottom, #27232b 100%); */
+
+  margin: 6px;
+  margin-right: 0px;
+  padding: 0 8px;
+  border-radius: 8px;
+  color: #e8c281;
+
+  border-style: none;
+  transition-duration: 120ms;
+}
+
+#clock {
+  margin-right: 6px;
+}
+
+#pulseaudio:hover {
+  background: #e8c281;
+  color: #141216;
+  transition-duration: 120ms;
+}
+
+#tray menu {
+  /* background-color: #141216; */
+  background: rgba(22, 20, 18, 0.90);
+  color: #d8cab8;
+
+  border-radius: 0;
+}
+#tray menu menuitem {
+  /* background-image: linear-gradient(to bottom, #27232b 100%); */
+
+  color: #d8cab8;
+}
+#tray menu menuitem:hover {
+  background-image: linear-gradient(to bottom, #e0a456 100%);
+  color: #27232b;
+  font-weight: bold;
+}
+
+#workspaces button {
+  transition-duration: 100ms;
+  all: initial;
+  min-width: 0;
+  font-weight: bold;
+  color: #e8c281;
+  color: rgba(232, 194, 129, 0.7);
+  margin-right: 0.2cm;
+  margin-left: 0.2cm;
+}
+
+#workspaces button:hover {
+  transition-duration: 120ms;
+  color: #e0a456;
+}
+#workspaces button.focused {
+  color: #e0a456;
+  font-weight: bold;
+}
+#workspaces button.active {
+  color: #e0a456;
+  font-weight: bold;
+}
+#workspaces button.urgent {
+  color: #fcb167;
+}
+
+#battery {
+  color: #e8c281;
+}
+#battery.warning {
+  color: #fcb045;
+}
+
+#battery.critical,
+#battery.urgent {
+  color: #fc4548;
+}
+#battery:hover {
+  background: #e8c281;
+  color: #141216;
+}
+
+#language {
+  color: #e8c281;
+}
+
+#power-profiles-daemon {
+  color: #e8c281;
+}

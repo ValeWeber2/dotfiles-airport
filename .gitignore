@@ -1,0 +1,7 @@
+*.swp
+*.tmp
+.env
+ssh
+gnupg
+
+tmux/.config/tmux/plugins/*

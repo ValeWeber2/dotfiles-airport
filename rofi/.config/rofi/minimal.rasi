@@ -1,0 +1,161 @@
+/*******************************************************************************
+ * ROFI Color theme
+ * User: Rasi
+ * Copyright: Rasmus Steinke
+ * Edited android_notifications theme
+ *******************************************************************************/
+
+* {
+    primary:                     rgba ( 232, 194, 129, 100 % );
+    primary-background:          @primary;
+    contrast:                    rgba ( 20, 18, 22, 100 % );
+    contrast-background:         @contrast;
+    background:                  rgba ( 20, 18, 22, 90 % );
+    transparent:                 rgba ( 20, 18, 22, 0 % );
+
+
+    spacing:                     0;
+    background-color:            @transparent;
+}
+* {
+    normal-background:           rgba ( 39, 50, 56, 0 % );
+    active-background:           rgba ( 39, 50, 56, 0 % );
+    urgent-background:           rgba ( 39, 50, 56, 0 % );
+    selected-normal-background:  @primary;
+    selected-active-background:  @primary;
+    selected-urgent-background:  @primary;
+    alternate-normal-background: @normal-background;
+    alternate-active-background: @active-background;
+    alternate-urgent-background: @normal-background;
+    
+    normal-primary:              @primary;
+    active-primary:              rgba ( 128, 203, 196, 100 % );
+    urgent-primary:              rgba ( 255, 24, 68, 100 % );
+    selected-normal-primary:     @background;
+    selected-active-primary:     rgba ( 128, 203, 196, 100 % );
+    selected-urgent-primary:     rgba ( 255, 24, 68, 100 % );
+    alternate-normal-primary:    @primary;
+    alternate-active-primary:    @active-primary;
+    alternate-urgent-primary:    @urgent-primary;
+}
+window {
+    background-color: @background;
+    width: 700px;
+}
+blankspace {
+    expand: true;
+}
+mainbox {
+    border:  0;
+    padding: 0;
+    orientation: horizontal;
+    children: [ column-left, column-right ];
+}
+column-left {
+    orientation: vertical;
+    children: [ prompt-container, message, blankspace ];
+    expand: false;
+}
+column-right {
+    children: [ entry, listview ];
+}
+prompt-container {
+    orientation: horizontal;
+    children: [ prompt, textbox-prompt-colon ];
+    spacing: 0;
+    expand: false;
+    text-color: @contrast;
+    background-color: @primary-background;
+}
+message {
+    background-color: @contrast-background;
+    text-color:       @primary;
+}
+textbox {
+    text-color: @primary;
+}
+listview {
+    fixed-height: 0;
+    scrollbar:    false;
+    padding:      0;
+}
+element {
+    border:  0;
+    padding: 3px 0 3px 0.3em;
+}
+element-text {
+    background-color: inherit;
+    text-color:       inherit;
+}
+element.normal.normal {
+    background-color: @normal-background;
+    text-color:       @normal-primary;
+}
+element.normal.urgent {
+    background-color: @urgent-background;
+    text-color:       @urgent-primary;
+}
+element.normal.active {
+    background-color: @active-background;
+    text-color:       @active-primary;
+}
+element.selected.normal {
+    background-color: @selected-normal-background;
+    text-color:       @selected-normal-primary;
+}
+element.selected.urgent {
+    background-color: @selected-urgent-background;
+    text-color:       @selected-urgent-primary;
+}
+element.selected.active {
+    background-color: @selected-active-background;
+    text-color:       @selected-active-primary;
+}
+element.alternate.normal {
+    background-color: @alternate-normal-background;
+    text-color:       @alternate-normal-primary;
+}
+element.alternate.urgent {
+    background-color: @alternate-urgent-background;
+    text-color:       @alternate-urgent-primary;
+}
+element.alternate.active {
+    background-color: @alternate-active-background;
+    text-color:       @alternate-active-primary;
+}
+mode-switcher {
+    border:       0px dash 0px 0px ;
+}
+button.selected {
+    background-color: @selected-normal-background;
+    text-color:       @selected-normal-primary;
+}
+/* inputbar {
+    spacing:    0;
+    text-color: @normal-primary;
+    padding:    0;
+    margin: 0;
+}
+inputbar {
+    children:   [ prompt,textbox-prompt-colon,entry,case-indicator ];
+} */
+case-indicator {
+    spacing:    0;
+    text-color: @primary;
+}
+entry {
+    padding:    3px 0 3px 0.3em;
+    spacing:    0;
+    text-color: @primary;
+    expand:     false;
+}
+prompt {
+    spacing:          0px;
+    padding:          3px 0 3px 5px;
+}
+textbox-prompt-colon {
+    expand:     false;
+    str:        ":";
+    vertical-align: 0.75;
+    padding:     0px 0.3em 0em 0em ;
+}

@@ -1,0 +1,7 @@
+@import "minimal"
+
+window {
+    width: 100%;
+    anchor: south;
+    location: south;
+}
