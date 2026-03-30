@@ -103,15 +103,23 @@ fi
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
 alias update-mirrors="sudo reflector --country Germany --protocol https --latest 10 --sort rate --save /etc/pacman.d/mirrorlist"
-alias kobiq="~/Programming/kobi-cli/target/debug/kobi"
+alias rein="start-hyprland"
+
+# Goto
 alias gtedu="cd ~/Documents/Edu/"
 alias gtuni="cd ~/Documents/Edu/20-University/Media\ Informatics/"
 alias gtedufiles="cd ~/Documents/Edu/10-Assets/Contents/"
 alias gtrpgv="cd ~/Documents/TTRPG-Vault/"
 alias gtrpgm="cd ~/Documents/TTRPG-Storage/"
+
+# Shortcuts
 alias batman="upower -i /org/freedesktop/UPower/devices/battery_BAT1"
 alias nvimconfig="nvim ~/.config/nvim/"
-alias rein="start-hyprland"
+
+# ls replacements
+alias lss="eza -a   --icons --color=always --group-directories-first --across"
+alias lsl="eza -alF --icons --color=always --group-directories-first"
+alias lsx="eza -F     --icons --color=always --group-directories-first"
 
 source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
