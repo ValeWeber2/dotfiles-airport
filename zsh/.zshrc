@@ -115,6 +115,7 @@ alias gtrpgm="cd ~/Documents/TTRPG-Storage/"
 # Shortcuts
 alias batman="upower -i /org/freedesktop/UPower/devices/battery_BAT1"
 alias nvimconfig="nvim ~/.config/nvim/"
+alias weather="curl wttr.in"
 
 # ls replacements
 alias lss="eza -a   --icons --color=always --group-directories-first --across"
@@ -123,7 +124,7 @@ alias lsx="eza -F     --icons --color=always --group-directories-first"
 
 source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
-# Starship Promp
+# Starship Prompt
 eval "$(starship init zsh)"
 
 # Adding ghcup stuff to path
