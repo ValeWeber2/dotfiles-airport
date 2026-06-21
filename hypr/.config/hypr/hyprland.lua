@@ -17,7 +17,7 @@
 -- See https://wiki.hypr.land/Configuring/Basics/Monitors/
 hl.monitor({
     output   = "eDP-1",
-    mode     = "1920x1080",
+    mode     = "preferred",
     position = "0x0",
     scale    = "1",
 })
@@ -26,6 +26,7 @@ hl.monitor({
     mode     = "preferred",
     position = "auto",
     scale    = "1",
+    -- mirror   = "eDP-1",
 })
 
 
@@ -35,7 +36,7 @@ hl.monitor({
 
 -- Set programs that you use
 local terminal    = "alacritty"
-local fileManager = "nautilus"
+local fileManager = "nautilus --new-window"
 local menu        = "pgrep rofi > /dev/null 2>&1 && killall rofi ||  rofi -show drun"
 
 
@@ -197,7 +198,7 @@ hl.config({
 
 hl.config({
     misc = {
-        force_default_wallpaper = -1,    -- Set to 0 or 1 to disable the anime mascot wallpapers
+        force_default_wallpaper = 1,    -- Set to 0 or 1 to disable the anime mascot wallpapers
         disable_hyprland_logo   = false, -- If true disables the random hyprland logo / anime girl background. :(
     },
 })
@@ -399,3 +400,33 @@ hl.layer_rule({
 --     workspace = "name:Hello",
 --     monitor = "DP-1",
 -- })
+
+-- Focus Mode
+hl.bind("SUPER + ALT + F", function ()
+    local focus_mode = (hl.get_config("animations.enabled") == false)
+
+    if focus_mode then
+        hl.exec_cmd("hyprctl reload")
+        return
+    end
+    
+    hl.config({
+        general = {
+            gaps_in = 0, gaps_out = 0, -- Disable gaps  
+            border_size = 0,
+        },
+
+        animations = {
+            enabled = false, -- Disable animations
+        },
+        
+        -- Disable blur, shadow and window rounding
+        decoration = {
+            shadow = { enabled = false },
+            blur = { enabled = false },
+            rounding = 0,
+            active_opacity   = 1.0,
+            inactive_opacity = 0.95,
+        }
+    })
+end)

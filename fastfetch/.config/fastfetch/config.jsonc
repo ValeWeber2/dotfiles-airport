@@ -125,7 +125,7 @@
         },
         {
             "type": "weather",
-            "key": "WEATHER",
+            "key": " ",
             "timeout": 1000,
             "keyColor": "green",
             "location": "Munich"

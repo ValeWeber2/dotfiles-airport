@@ -14,9 +14,10 @@
     "clock"
   ],
   "modules-right": [
+    "tray",
     "hyprland/language",
     "pulseaudio",
-    "tray",
+    "backlight",
     "network",
     "battery",
     "power-profiles-daemon"
@@ -48,7 +49,7 @@
     "scroll-step": 5,
     "max-volume": 150,
     "format": "{icon} {volume}%",
-    "format-bluetooth": "{icon} {volume}%",
+    "format-bluetooth": "{icon} {volume}% 󰂯",
     "format-icons": [
       "",
       "",
@@ -86,6 +87,15 @@
       "performance": "   ",
       "balanced": "",
       "power-saver": "   "
+    }
+  },
+  "backlight": {
+    "format": "{icon}{percent}%",
+    "format-full": "",
+    "format-icons": ["󰃞 ", "󰃟 ", "󰃠 "],
+    "states": {
+      "full": 99,
+      "dim": 1
     }
   }
 }

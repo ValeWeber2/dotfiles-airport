@@ -122,10 +122,23 @@ alias lss="eza -a   --icons --color=always --group-directories-first --across"
 alias lsl="eza -alF --icons --color=always --group-directories-first"
 alias lsx="eza -F     --icons --color=always --group-directories-first"
 
+# yazi
+function y() {
+	local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
+	command yazi "$@" --cwd-file="$tmp"
+	IFS= read -r -d '' cwd < "$tmp"
+	[ "$cwd" != "$PWD" ] && [ -d "$cwd" ] && builtin cd -- "$cwd"
+	command rm -f -- "$tmp"
+}
+
 source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
 # Starship Prompt
-eval "$(starship init zsh)"
+case $(tty) in 
+  (/dev/tty[1-9]) PROMPT='%F{green}%*%f %F{blue}%~%f %F{red}${vcs_info_msg_0_}%f$ ';; 
+              (*) eval "$(starship init zsh)";; 
+esac
+# eval "$(starship init zsh)"
 
 # Adding ghcup stuff to path
 export PATH="$HOME/.cabal/bin:$HOME/.ghcup/bin:$PATH"

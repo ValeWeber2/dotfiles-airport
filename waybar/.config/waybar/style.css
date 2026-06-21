@@ -28,6 +28,7 @@ tooltip label {
 }
 
 #battery,
+#backlight,
 #network,
 #clock,
 #custom-applauncher,
@@ -54,6 +55,13 @@ tooltip label {
   background: #e8c281;
   color: #141216;
   transition-duration: 120ms;
+}
+
+#tray {
+    padding-right: 12px;
+    margin-right: 12px;
+    border-radius: 0;
+    border-right: 2px solid rgba(232, 194, 129, 0.7);
 }
 
 #tray menu {
@@ -123,4 +131,10 @@ tooltip label {
 
 #power-profiles-daemon {
   color: #e8c281;
+}
+
+#backlight.full {
+    font-size: 0;
+    margin: 0;
+    padding: 0;
 }
