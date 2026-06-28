@@ -35,7 +35,7 @@ hl.monitor({
 ---------------------
 
 -- Set programs that you use
-local terminal    = "alacritty"
+local terminal    = "kitty"
 local fileManager = "nautilus --new-window"
 local menu        = "pgrep rofi > /dev/null 2>&1 && killall rofi ||  rofi -show drun"
 
