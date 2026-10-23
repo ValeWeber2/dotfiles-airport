@@ -1,0 +1,19 @@
+[[mgr.prepend_keymap]]
+on   = [ "g", "e" ]
+run  = "cd ~/Documents/Edu/"
+desc = "Cd to Edu"
+
+[[mgr.prepend_keymap]]
+on   = [ "g", "f" ]
+run  = "cd ~/Documents/Edu/10-Assets/Contents/"
+desc = "Cd to Edu Files"
+
+[[mgr.prepend_keymap]]
+on   = [ "g", "p" ]
+run  = "cd ~/Projects/"
+desc = "Cd to Projects Files"
+
+[[mgr.prepend_keymap]]
+on   = [ "g", "D" ]
+run  = "cd ~/Documents/"
+desc = "Cd to Documents"

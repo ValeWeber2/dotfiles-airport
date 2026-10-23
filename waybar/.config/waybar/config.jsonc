@@ -1,101 +1,144 @@
 {
-  "layer": "bot",
-  "spacing": 0,
-  "height": 0,
-  "margin-bottom": 0,
-  "margin-top": 0,
-  "position": "top",
-  "margin-right": 0,
-  "margin-left": 0,
-  "modules-left": [
-    "hyprland/workspaces"
-  ],
-  "modules-center": [
-    "clock"
-  ],
-  "modules-right": [
-    "tray",
-    "hyprland/language",
-    "pulseaudio",
-    "backlight",
-    "network",
-    "battery",
-    "power-profiles-daemon"
-  ],
-  "hyprland/workspaces": {
-    "disable-scroll": true,
-    "all-outputs": false,
-    "tooltip": false
-  },
-  "tray": {
-    "spacing": 10,
-    "tooltip": false
-  },
-  "clock": {
-    "format": "󰅐 {:%I:%M %p / %A %d}",
-    "tooltip": true,
-    "tooltip-format": "{:%F W%W  %I:%M %p}",
-    "on-click": "bash -c 'firefox --new-tab https://calendar.google.com/calendar/u/0 || firefox https://calendar.google.com/calendar/u/0'"
-  },
-  "network": {
-    "format-wifi": "  ",
-    "format-ethernet": "󰈀 ",
-    "format-disconnected": "󰤮 ",
-    "interval": 5,
-    "tooltip": true,
-    "tooltip-format": "{essid} ({signalStrength}%, {bandwidthDownBits})"
-  },
-  "pulseaudio": {
-    "scroll-step": 5,
-    "max-volume": 150,
-    "format": "{icon} {volume}%",
-    "format-bluetooth": "{icon} {volume}% 󰂯",
-    "format-icons": [
-      "",
-      "",
-      " "
+    "layer": "bot",
+    "spacing": 0,
+    "height": 0,
+    "margin-bottom": 0,
+    "margin-top": 0,
+    "position": "top",
+    "margin-right": 0,
+    "margin-left": 0,
+    "modules-left": [
+        // "hyprland/workspaces"
+        "niri/workspaces"
     ],
-    "nospacing": 1,
-    "format-muted": " ",
-    "on-click": "pavucontrol",
-    "tooltip": false
-  },
-  "hyprland/language": {
-      "format": "{}",
-      "format-en": "ENG",
-      "format-de": "GER"
-  },
-  "battery": {
-    "states": {
-      "warning": 30,
-      "critical": 15
+    "modules-center": [
+        "clock"
+    ],
+    "modules-right": [
+        "custom/alert-system",
+        "custom/mpd",
+        "tray",
+        "hyprland/language",
+        "pulseaudio",
+        "backlight",
+        "network",
+        "battery",
+        "power-profiles-daemon"
+    ],
+    "hyprland/workspaces": {
+        "disable-scroll": true,
+        "all-outputs": false,
+        "tooltip": false
     },
-    "format": "{icon} {capacity}%",
-    "format-charging": "󰂄 {capacity}%",
-    "format-plugged": "󰂄 {capacity}%",
-    "format-full": "󱈑 {capacity}%",
-    "format-icons": ["󱊡", "󱊢", "󱊣"],
-    // "format-icons": [" ", " ", " ", " ", " "],
-    "on-click": "bash -c 'current=$(powerprofilesctl get); if [ \"$current\" = \"power-saver\" ]; then powerprofilesctl set balanced; else powerprofilesctl set power-saver; fi'"
-  },
-  "power-profiles-daemon": {
-    "format": "{icon}",
-    "tooltip-format": "Power profile: {profile}\nDriver: {driver}",
-    "tooltip": true,
-    "format-icons": {
-      "default": "   ",
-      "performance": "   ",
-      "balanced": "",
-      "power-saver": "   "
+    "custom/alert-system": {
+        "format": "{text}",
+        "exec": "~/bin/waybar-cas",
+        "hide-empty-text": true,
+        "interval": 300
+    },
+    "custom/mpd": {
+        "format": "{text}",
+        "interval": 10,
+        // "exec": "rmpc song | jq -r '.file' | sed 's/\\(.*\\)\/\\(.*\\)\\.\\(.*\\)$/\\2/'",
+        "exec-if": "pgrep mpd",
+        "on-click": "mpc toggle",
+        "on-click-right": "sonata"
+    },
+    "tray": {
+        "spacing": 10,
+        "tooltip": false
+    },
+    "clock": {
+        "format": "󰅐 {:%I:%M %p / %A %d}",
+        "tooltip": true,
+        "tooltip-format": "{:%F W%W  %I:%M %p}",
+        "on-click": "bash -c 'firefox --new-tab https://calendar.google.com/calendar/u/0 || firefox https://calendar.google.com/calendar/u/0'"
+    },
+    "network": {
+        "format-wifi": "  ",
+        "format-ethernet": "󰈀 ",
+        "format-disconnected": "󰤮 ",
+        "interval": 5,
+        "tooltip": true,
+        "tooltip-format": "{essid} ({signalStrength}%, {bandwidthDownBits})"
+    },
+    "pulseaudio": {
+        "scroll-step": 5,
+        "max-volume": 150,
+        "format": "{icon} {volume}%",
+        "format-bluetooth": "{icon} {volume}% 󰂯",
+        "format-icons": [
+            "",
+            "",
+            " "
+        ],
+        "nospacing": 1,
+        "format-muted": " ",
+        "on-click": "pavucontrol",
+        "tooltip": false
+    },
+    "hyprland/language": {
+        "format": "{}",
+        "format-en": "ENG",
+        "format-de": "GER"
+    },
+    "battery": {
+        "states": {
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{icon} {capacity}%",
+        "format-charging": "󰂄 {capacity}%",
+        "format-plugged": "󰂄 {capacity}%",
+        "format-full": "󱈑 {capacity}%",
+        "format-icons": ["󱊡", "󱊢", "󱊣"],
+        // "format-icons": [" ", " ", " ", " ", " "],
+        // "on-click": "bash -c 'current=$(powerprofilesctl get); if [ \"$current\" = \"power-saver\" ]; then powerprofilesctl set balanced; else powerprofilesctl set power-saver; fi'",
+        "on-click": "bash -c 'current=$(tuned-adm active); if [ \"$current\" = \"Current active profile: powersave\" ]; then tuned-adm profile balanced; else tuned-adm profile powersave; fi'",
+        // "on-update": "~/bin/battery-notify"
+    },
+    "power-profiles-daemon": {
+        "format": "{icon}",
+        "tooltip-format": "Power profile: {profile}\nDriver: {driver}",
+        "tooltip": true,
+        "format-icons": {
+            "default": "   ",
+            "performance": "   ",
+            "balanced": "",
+            "power-saver": "   "
+        }
+    },
+    "backlight": {
+        "format": "{icon}{percent}%",
+        "format-full": "",
+        "format-icons": ["󰃞 ", "󰃟 ", "󰃠 "],
+        "states": {
+            "full": 99,
+            "dim": 1
+        }
+    },
+    "niri/workspaces": {
+        // "current-only": true,
+        "display-condition": "only-populated",
+        "hide-empty": true,
+        "format": "{icon}",
+        "format-icons": {
+            // Named workspaces
+            // (you need to configure them in niri)
+            "1": "1",
+            "2": "2",
+            "3": "3",
+            "4": "4",
+            "5": "5",
+            "6": "6",
+            "7": "7",
+            "8": "8",
+            "9": "9",
+            "0": "0",
+
+            // Icons by state
+            // "active": "",
+            // "default": ""
+        }
     }
-  },
-  "backlight": {
-    "format": "{icon}{percent}%",
-    "format-full": "",
-    "format-icons": ["󰃞 ", "󰃟 ", "󰃠 "],
-    "states": {
-      "full": 99,
-      "dim": 1
-    }
-  }
 }

@@ -31,7 +31,8 @@ tooltip label {
 #backlight,
 #network,
 #clock,
-#custom-applauncher,
+#custom-alert-system,
+#custom-mpd,
 #tray,
 #workspaces,
 #pulseaudio {
@@ -57,7 +58,8 @@ tooltip label {
   transition-duration: 120ms;
 }
 
-#tray {
+#tray,
+#custom-alert-system {
     padding-right: 12px;
     margin-right: 12px;
     border-radius: 0;
@@ -97,16 +99,19 @@ tooltip label {
   transition-duration: 120ms;
   color: #e0a456;
 }
+#workspaces button.empty {
+  color: #5c4117;
+}
 #workspaces button.focused {
-  color: #e0a456;
+  color: #fcb167;
   font-weight: bold;
 }
 #workspaces button.active {
-  color: #e0a456;
+  color: #fcb167;
   font-weight: bold;
 }
 #workspaces button.urgent {
-  color: #fcb167;
+  color: #fcb045;
 }
 
 #battery {

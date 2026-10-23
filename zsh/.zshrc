@@ -104,6 +104,7 @@ fi
 # alias ohmyzsh="mate ~/.oh-my-zsh"
 alias update-mirrors="sudo reflector --country Germany --protocol https --latest 10 --sort rate --save /etc/pacman.d/mirrorlist"
 alias rein="start-hyprland"
+alias loveyoubye="shutdown now"
 
 # Goto
 alias gtedu="cd ~/Documents/Edu/"
@@ -113,9 +114,11 @@ alias gtrpgv="cd ~/Documents/TTRPG-Vault/"
 alias gtrpgm="cd ~/Documents/TTRPG-Storage/"
 
 # Shortcuts
-alias batman="upower -i /org/freedesktop/UPower/devices/battery_BAT1"
+alias batman="upower -i /org/freedesktop/UPower/devices/battery_BAT0"
 alias nvimconfig="nvim ~/.config/nvim/"
+alias goconfig="~/bin/goconfig"
 alias weather="curl wttr.in"
+alias fontsize="setfont --double"
 
 # ls replacements
 alias lss="eza -a   --icons --color=always --group-directories-first --across"
@@ -138,7 +141,11 @@ case $(tty) in
   (/dev/tty[1-9]) PROMPT='%F{green}%*%f %F{blue}%~%f %F{red}${vcs_info_msg_0_}%f$ ';; 
               (*) eval "$(starship init zsh)";; 
 esac
-# eval "$(starship init zsh)"
+
+# Larger Font Size in TTY
+case $(tty) in 
+  (/dev/tty[1-9]) setfont --double;; 
+esac
 
 # Adding ghcup stuff to path
 export PATH="$HOME/.cabal/bin:$HOME/.ghcup/bin:$PATH"

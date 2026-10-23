@@ -155,8 +155,8 @@ hl.curve("easy",           { type = "spring", mass = 1, stiffness = 71.2633, dam
 
 hl.animation({ leaf = "global",        enabled = true,  speed = 10,   bezier = "default" })
 hl.animation({ leaf = "border",        enabled = true,  speed = 5.39, bezier = "easeOutQuint" })
-hl.animation({ leaf = "windows",       enabled = true,  speed = 4.79, spring = "easy" })
-hl.animation({ leaf = "windowsIn",     enabled = true,  speed = 4.1,  spring = "easy",         style = "popin 87%" })
+hl.animation({ leaf = "windows",       enabled = true,  speed = 4.79, bezier = "quick" })
+hl.animation({ leaf = "windowsIn",     enabled = true,  speed = 4.1,  bezier = "quick",         style = "popin 87%" })
 hl.animation({ leaf = "windowsOut",    enabled = true,  speed = 1.49, bezier = "linear",       style = "popin 87%" })
 hl.animation({ leaf = "fadeIn",        enabled = true,  speed = 1.73, bezier = "almostLinear" })
 hl.animation({ leaf = "fadeOut",       enabled = true,  speed = 1.46, bezier = "almostLinear" })
@@ -213,7 +213,7 @@ hl.config({
         kb_layout  = "us,de",
         kb_variant = "",
         kb_model   = "",
-        kb_options = "grp:alt_shift_toggle",
+        kb_options = "grp:alt_shift_toggle,caps:escape_shifted_capslock",
         kb_rules   = "",
 
         follow_mouse = 1,
@@ -279,11 +279,13 @@ hl.bind(mainMod .. " + SHIFT + O", hl.dsp.exec_cmd("~/bin/rofi-obsidian"))
 hl.bind(mainMod .. " + SHIFT + M", hl.dsp.exec_cmd("~/bin/rofi-music"))
 hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd("~/bin/rofi-display"))
 hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("~/bin/rofi-webpage"))
+hl.bind(mainMod .. " + SHIFT + U", hl.dsp.exec_cmd("~/bin/rofi-university"))
+hl.bind(mainMod .. " + PRINT", hl.dsp.exec_cmd("~/bin/rofi-screenshot"))
 hl.bind("PRINT", hl.dsp.exec_cmd("hyprshot -m region --freeze --clipboard-only"))
-hl.bind(mainMod .. " + F1", hl.dsp.exec_cmd("~/bin/rofi-screenshot"))
-hl.bind(mainMod .. " + F2", hl.dsp.exec_cmd("hyprshot -m region --freeze --clipboard-only"))
+hl.bind("SHIFT + PRINT", hl.dsp.exec_cmd("hyprshot -m output -m eDP-1 --freeze --clipboard-only"))
+hl.bind("ALT + PRINT", hl.dsp.exec_cmd("hyprshot -m window --freeze --clipboard-only"))
 hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("cliphist list | rofi -dmenu -display-columns 2 -p \"Clipboard\" -theme \"minimal-bottom\" -theme-str '* {primary: rgba(210, 210, 235);}' -l 5 | cliphist decode | wl-copy"))
-hl.bind(mainMod .. " + ALT + L", hl.dsp.exec_cmd("hyprlock"))
+hl.bind(mainMod .. " + F10", hl.dsp.exec_cmd("hyprlock"))
 
 
 -- Switch workspaces with mainMod + [0-9]
@@ -390,9 +392,21 @@ hl.window_rule({
 -- layerRuleHyprshot:set_enabled(false)
 
 hl.layer_rule({
-  match        = { namespace = "rofi" },
-  blur         = true,
-  ignore_alpha = 0.5,
+    match = { namespace = "waybar" },
+    blur = true,
+})
+
+hl.layer_rule({
+    match        = { namespace = "rofi" },
+    blur         = true,
+    ignore_alpha = 0.5,
+})
+
+-- hyprshot border fix
+hl.layer_rule({
+    name    = "no-anim-for-selection",
+    match   = { namespace = "selection" },
+    no_anim = true,
 })
 
 -- Second Screen Workspaces
@@ -426,7 +440,9 @@ hl.bind("SUPER + ALT + F", function ()
             blur = { enabled = false },
             rounding = 0,
             active_opacity   = 1.0,
-            inactive_opacity = 0.95,
+            inactive_opacity = 1.0,
+            dim_inactive = true,
+            dim_strength = 0.25,
         }
     })
 end)
