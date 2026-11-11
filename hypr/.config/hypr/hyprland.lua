@@ -286,6 +286,7 @@ hl.bind("SHIFT + PRINT", hl.dsp.exec_cmd("hyprshot -m output -m eDP-1 --freeze -
 hl.bind("ALT + PRINT", hl.dsp.exec_cmd("hyprshot -m window --freeze --clipboard-only"))
 hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("cliphist list | rofi -dmenu -display-columns 2 -p \"Clipboard\" -theme \"minimal-bottom\" -theme-str '* {primary: rgba(210, 210, 235);}' -l 5 | cliphist decode | wl-copy"))
 hl.bind(mainMod .. " + F10", hl.dsp.exec_cmd("hyprlock"))
+hl.bind(mainMod .. " + F1", hl.dsp.exec_cmd("python ~/bin/shot-increment.py"))
 
 
 -- Switch workspaces with mainMod + [0-9]

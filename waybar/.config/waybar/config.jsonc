@@ -8,17 +8,18 @@
     "margin-right": 0,
     "margin-left": 0,
     "modules-left": [
-        // "hyprland/workspaces"
+        "hyprland/workspaces",
         "niri/workspaces"
     ],
     "modules-center": [
         "clock"
     ],
     "modules-right": [
-        "custom/alert-system",
+        // "custom/alert-system",
         "custom/mpd",
         "tray",
         "hyprland/language",
+        "niri/language",
         "pulseaudio",
         "backlight",
         "network",
@@ -32,9 +33,9 @@
     },
     "custom/alert-system": {
         "format": "{text}",
-        "exec": "~/bin/waybar-cas",
+        "exec": "python ~/bin/shot-counter.py",
         "hide-empty-text": true,
-        "interval": 300
+        "interval": 1
     },
     "custom/mpd": {
         "format": "{text}",
@@ -55,12 +56,14 @@
         "on-click": "bash -c 'firefox --new-tab https://calendar.google.com/calendar/u/0 || firefox https://calendar.google.com/calendar/u/0'"
     },
     "network": {
-        "format-wifi": "  ",
+        "format-wifi": "{icon}  ",
+        "format-icons": ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"],
         "format-ethernet": "󰈀 ",
         "format-disconnected": "󰤮 ",
         "interval": 5,
         "tooltip": true,
-        "tooltip-format": "{essid} ({signalStrength}%, {bandwidthDownBits})"
+        "tooltip-format": "{essid} ({signalStrength}%, {bandwidthDownBits})",
+        "on-click": "networkmanager_dmenu"
     },
     "pulseaudio": {
         "scroll-step": 5,
@@ -78,6 +81,11 @@
         "tooltip": false
     },
     "hyprland/language": {
+        "format": "{}",
+        "format-en": "ENG",
+        "format-de": "GER"
+    },
+    "niri/language": {
         "format": "{}",
         "format-en": "ENG",
         "format-de": "GER"
@@ -125,16 +133,18 @@
         "format-icons": {
             // Named workspaces
             // (you need to configure them in niri)
-            "1": "1",
-            "2": "2",
-            "3": "3",
-            "4": "4",
-            "5": "5",
-            "6": "6",
-            "7": "7",
-            "8": "8",
-            "9": "9",
-            "0": "0",
+            "1:CTL": "1", // 1
+            "2:WEB": "2", // 2
+            // "1": "1",
+            // "2": "2",
+            // "3": "3",
+            // "4": "4",
+            // "5": "5",
+            // "6": "6",
+            // "7": "7",
+            // "8": "8",
+            // "9": "9",
+            // "0": "0",
 
             // Icons by state
             // "active": "",

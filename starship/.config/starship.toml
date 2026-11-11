@@ -90,6 +90,8 @@ truncate_to_repo = true
 "Music" = " "
 "Pictures" = " "
 "Programming" = "󰈮 "
+"Projects" = "󱌣 "
+"Edu" = " "
 
 [git_branch]
 symbol = ""
